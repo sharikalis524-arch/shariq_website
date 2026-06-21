@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sayyed Sharik Ali - Premium E-Commerce Store | Shajapur, MP</title>
+  <meta name="description" content="Shajapur, Madhya Pradesh ka sabse bharosemand online store. Premium quality products at best prices. Call: +91 95221 23378" />
+  <meta name="keywords" content="Sayyed Sharik Ali, E-Commerce, Shajapur, Madhya Pradesh, Online Shopping, Electronics, Fashion" />
+  <meta name="author" content="Sayyed Sharik Ali" />
+  <meta property="og:title" content="Sayyed Sharik Ali - Premium E-Commerce Store" />
+  <meta property="og:description" content="Your one-stop destination for premium products. Free shipping, easy returns." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #141414;
+      --bg3: #1e1e1e;
+      --text: #fafafa;
+      --text2: #a1a1aa;
+      --text3: #71717a;
+      --amber: #f59e0b;
+      --amber2: #d97706;
+      --emerald: #10b981;
+      --emerald2: #059669;
+      --purple: #8b5cf6;
+      --red: #ef4444;
+      --border: rgba(255,255,255,0.1);
+      --radius: 16px;
+    }
+
+    .light-mode {
+      --bg: #ffffff;
+      --bg2: #f4f4f5;
+      --bg3: #e4e4e7;
+      --text: #18181b;
+      --text2: #52525b;
+      --text3: #a1a1aa;
+      --border: rgba(0,0,0,0.1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* ====== ANIMATIONS ====== */
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(245,158,11,0.3); } 50% { box-shadow: 0 0 40px rgba(245,158,11,0.6); } }
+    @keyframes rotate-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes slide-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes bounce-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+    @keyframes scale-in { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .animate-gradient { background-size: 200% 200%; animation: gradient-shift 3s ease infinite; }
+
+    /* ====== NAVBAR ====== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 1.5rem;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .navbar.scrolled {
+      background: rgba(10,10,10,0.85);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+      border-bottom: 1px solid var(--border);
+    }
+    .light-mode .navbar.scrolled { background: rgba(255,255,255,0.9); }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      text-decoration: none;
+    }
+    .logo-icon {
+      position: relative; width: 44px; height: 44px;
+    }
+    .logo-icon .bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #f59e0b, #10b981, #8b5cf6);
+      border-radius: 12px; transform: rotate(6deg);
+    }
+    .logo-icon .inner {
+      position: absolute; inset: 0;
+      background: var(--bg); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon .letter {
+      font-size: 20px; font-weight: 900;
+      background: linear-gradient(135deg, #f59e0b, #10b981, #8b5cf6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo-text h1 {
+      font-size: 14px; font-weight: 900; letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #f59e0b, #10b981, #8b5cf6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo-text p {
+      font-size: 9px; color: var(--text3); letter-spacing: 3px; font-weight: 600;
+    }
+    .nav-search {
+      flex: 1; max-width: 400px; margin: 0 2rem; position: relative;
+    }
+    .nav-search input {
+      width: 100%; padding: 10px 16px 10px 42px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 50px; color: var(--text); font-size: 14px;
+      outline: none; transition: all 0.3s;
+    }
+    .nav-search input:focus { border-color: var(--amber); background: var(--bg3); }
+    .nav-search svg {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--text3);
+    }
+    .nav-categories {
+      display: flex; gap: 4px;
+    }
+    .nav-cat-btn {
+      padding: 6px 14px; border-radius: 50px;
+      background: transparent; border: none; color: var(--text2);
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .nav-cat-btn:hover { color: var(--amber); background: rgba(245,158,11,0.1); }
+    .nav-cat-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: white; box-shadow: 0 4px 15px rgba(245,158,11,0.3);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 4px; }
+    .nav-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: transparent; border: none; color: var(--text2);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s; position: relative;
+    }
+    .nav-btn:hover { background: var(--bg2); color: var(--text); }
+    .nav-btn svg { width: 20px; height: 20px; }
+    .cart-badge {
+      position: absolute; top: 2px; right: 2px;
+      min-width: 18px; height: 18px; padding: 0 4px;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: white; font-size: 10px; font-weight: 700;
+      border-radius: 50px; display: flex; align-items: center; justify-content: center;
+    }
+    .nav-phone {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 50px;
+      background: rgba(16,185,129,0.1); border: none;
+      color: var(--emerald); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.3s; text-decoration: none;
+    }
+    .nav-phone:hover { background: rgba(16,185,129,0.2); }
+    .nav-phone svg { width: 14px; height: 14px; }
+
+    /* ====== HERO ====== */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 0 1.5rem;
+    }
+    .hero-orb {
+      position: absolute; border-radius: 50%; filter: blur(100px);
+      animation: float 6s ease-in-out infinite;
+    }
+    .hero-orb-1 { top: 10%; left: 5%; width: 300px; height: 300px; background: rgba(245,158,11,0.15); }
+    .hero-orb-2 { bottom: 10%; right: 5%; width: 400px; height: 400px; background: rgba(16,185,129,0.1); animation-delay: 1s; }
+    .hero-orb-3 { top: 50%; left: 50%; transform: translate(-50%,-50%); width: 500px; height: 500px; background: rgba(139,92,246,0.08); animation-delay: 2s; }
+    .hero-content {
+      position: relative; z-index: 10; text-align: center;
+      max-width: 900px; animation: slide-up 1s ease;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 18px; border-radius: 50px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(16,185,129,0.15));
+      border: 1px solid rgba(245,158,11,0.3);
+      color: var(--amber); font-size: 13px; font-weight: 600;
+      margin-bottom: 1.5rem; animation: pulse-glow 3s ease-in-out infinite;
+    }
+    .hero-badge svg { width: 16px; height: 16px; }
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 900;
+      line-height: 1.1; letter-spacing: -2px;
+    }
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero h1 .sub-text {
+      display: block; margin-top: 0.5rem;
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      color: var(--text2); font-weight: 700;
+    }
+    .hero p {
+      margin-top: 1.5rem; font-size: clamp(0.9rem, 2vw, 1.15rem);
+      color: var(--text2); line-height: 1.7; max-width: 600px; margin-left: auto; margin-right: auto;
+    }
+    .hero-btns {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; margin-top: 2.5rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 36px; border-radius: 50px;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: white; font-weight: 700; font-size: 15px;
+      border: none; cursor: pointer;
+      box-shadow: 0 10px 40px rgba(245,158,11,0.3);
+      transition: all 0.3s; text-decoration: none;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 50px rgba(245,158,11,0.4); }
+    .btn-primary svg { width: 18px; height: 18px; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 36px; border-radius: 50px;
+      background: transparent; border: 2px solid rgba(245,158,11,0.4);
+      color: var(--text); font-weight: 700; font-size: 15px;
+      cursor: pointer; transition: all 0.3s; text-decoration: none;
+    }
+    .btn-outline:hover { background: rgba(245,158,11,0.1); border-color: var(--amber); }
+    .btn-outline svg { width: 18px; height: 18px; color: var(--amber); }
+    .hero-stats {
+      display: flex; align-items: center; justify-content: center;
+      gap: 2rem; margin-top: 3rem;
+    }
+    .hero-stat {
+      text-align: center; padding: 16px 20px;
+      background: rgba(255,255,255,0.03); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 16px;
+      transition: all 0.3s;
+    }
+    .hero-stat:hover { transform: translateY(-5px); border-color: rgba(245,158,11,0.3); }
+    .hero-stat .value {
+      font-size: 1.5rem; font-weight: 900;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-stat .label { font-size: 11px; color: var(--text3); margin-top: 2px; font-weight: 500; }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      animation: bounce-down 2s ease-in-out infinite;
+    }
+    .scroll-hint span { font-size: 11px; color: var(--text3); }
+    .scroll-hint svg { width: 20px; height: 20px; color: var(--amber); }
+
+    /* ====== SECTIONS ====== */
+    .section {
+      padding: 5rem 1.5rem; max-width: 1280px; margin: 0 auto;
+    }
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 50px;
+      background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2);
+      color: var(--amber); font-size: 12px; font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .section-badge svg { width: 14px; height: 14px; }
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+    .section-title .accent {
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ====== FEATURES ====== */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .feature-card {
+      text-align: center; padding: 2rem 1.5rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      transition: all 0.4s;
+    }
+    .feature-card:hover {
+      transform: translateY(-8px); border-color: rgba(245,158,11,0.3);
+      box-shadow: 0 20px 60px rgba(245,158,11,0.08);
+    }
+    .feature-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .feature-icon svg { width: 28px; height: 28px; }
+    .feature-icon.blue { background: rgba(59,130,246,0.15); color: #3b82f6; }
+    .feature-icon.green { background: rgba(16,185,129,0.15); color: #10b981; }
+    .feature-icon.purple { background: rgba(139,92,246,0.15); color: #8b5cf6; }
+    .feature-icon.amber { background: rgba(245,158,11,0.15); color: #f59e0b; }
+    .feature-card h3 { font-size: 14px; font-weight: 700; }
+    .feature-card p { font-size: 12px; color: var(--text3); margin-top: 6px; line-height: 1.5; }
+
+    /* ====== PRODUCTS ====== */
+    .products-filter {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; margin-bottom: 2.5rem; flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 20px; border-radius: 50px;
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text2); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .filter-btn:hover { border-color: rgba(245,158,11,0.4); color: var(--amber); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: white; border-color: transparent;
+      box-shadow: 0 4px 20px rgba(245,158,11,0.25);
+    }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .product-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; transition: all 0.4s;
+    }
+    .product-card:hover {
+      transform: translateY(-8px); border-color: rgba(245,158,11,0.4);
+      box-shadow: 0 25px 60px rgba(245,158,11,0.1);
+    }
+    .product-img {
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--bg2), var(--bg3));
+      font-size: 4rem; position: relative; overflow: hidden;
+    }
+    .product-img:hover span { transform: scale(1.2) rotate(10deg); }
+    .product-img span { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); display: block; }
+    .product-badge {
+      position: absolute; top: 10px; left: 10px;
+      padding: 4px 10px; border-radius: 8px;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: white; font-size: 10px; font-weight: 700;
+    }
+    .product-discount {
+      position: absolute; top: 10px; right: 10px;
+      padding: 4px 10px; border-radius: 8px;
+      background: var(--red); color: white; font-size: 10px; font-weight: 700;
+    }
+    .product-info { padding: 1rem 1.25rem 1.25rem; }
+    .product-cat {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 2px;
+      color: var(--amber); font-weight: 700;
+    }
+    .product-name {
+      font-size: 14px; font-weight: 700; margin-top: 4px;
+      line-height: 1.4;
+    }
+    .product-rating { display: flex; align-items: center; gap: 2px; margin-top: 8px; }
+    .product-rating svg { width: 14px; height: 14px; fill: #fbbf24; color: #fbbf24; }
+    .product-rating span { font-size: 12px; color: var(--text3); margin-left: 4px; }
+    .product-price {
+      display: flex; align-items: baseline; gap: 8px; margin-top: 8px;
+    }
+    .product-price .current {
+      font-size: 1.25rem; font-weight: 900;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .product-price .original {
+      font-size: 12px; color: var(--text3); text-decoration: line-through;
+    }
+    .add-cart-btn {
+      width: 100%; margin-top: 12px; padding: 10px;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: white; border: none; border-radius: 12px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(245,158,11,0.2);
+    }
+    .add-cart-btn:hover { box-shadow: 0 8px 25px rgba(245,158,11,0.35); transform: translateY(-1px); }
+    .add-cart-btn svg { width: 16px; height: 16px; }
+
+    /* ====== PROMO CARDS ====== */
+    .promo-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+    .promo-card {
+      position: relative; overflow: hidden; border-radius: 24px;
+      padding: 2.5rem; color: white;
+    }
+    .promo-card.amber-bg { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .promo-card.emerald-bg { background: linear-gradient(135deg, #10b981, #059669); }
+    .promo-card .circle1 {
+      position: absolute; top: -40px; right: -40px;
+      width: 180px; height: 180px; border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+    }
+    .promo-card .circle2 {
+      position: absolute; bottom: -30px; left: -30px;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .promo-card .content { position: relative; z-index: 2; }
+    .promo-card h3 { font-size: 1.75rem; font-weight: 900; }
+    .promo-card p { color: rgba(255,255,255,0.8); margin-top: 0.5rem; font-size: 1rem; }
+    .promo-timer { display: flex; gap: 12px; margin-top: 1rem; }
+    .promo-timer .block {
+      text-align: center;
+    }
+    .promo-timer .value {
+      font-size: 1.5rem; font-weight: 900;
+      background: rgba(255,255,255,0.2); border-radius: 10px;
+      padding: 8px 14px; min-width: 55px; display: block;
+    }
+    .promo-timer .label { font-size: 10px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+    .promo-emojis { display: flex; gap: 8px; margin-top: 1rem; }
+    .promo-emojis span {
+      font-size: 2rem; padding: 10px;
+      background: rgba(255,255,255,0.2); border-radius: 14px;
+    }
+    .promo-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 1.25rem; padding: 12px 24px;
+      background: white; color: #b45309; border: none;
+      border-radius: 50px; font-weight: 700; font-size: 14px;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .promo-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+    .promo-btn.green { color: #047857; }
+
+    /* ====== TESTIMONIALS ====== */
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      padding: 2rem; border-radius: var(--radius);
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      transition: all 0.4s;
+    }
+    .testimonial-card:hover { transform: translateY(-5px); border-color: rgba(245,158,11,0.2); box-shadow: 0 15px 50px rgba(0,0,0,0.1); }
+    .testimonial-stars { display: flex; gap: 2px; margin-bottom: 1rem; }
+    .testimonial-stars svg { width: 16px; height: 16px; fill: #fbbf24; color: #fbbf24; }
+    .testimonial-text { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 16px;
+    }
+    .testimonial-name { font-size: 14px; font-weight: 700; }
+    .testimonial-loc { font-size: 11px; color: var(--text3); }
+
+    /* ====== CTA ====== */
+    .cta-section {
+      padding: 5rem 1.5rem;
+    }
+    .cta-card {
+      max-width: 1280px; margin: 0 auto;
+      background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(16,185,129,0.05), rgba(139,92,246,0.1));
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 3rem 2rem; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-card h2 { font-size: 1.75rem; font-weight: 900; }
+    .cta-card p { color: var(--text2); margin-top: 0.75rem; font-size: 15px; }
+    .cta-btns { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 1.5rem; flex-wrap: wrap; }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: linear-gradient(to bottom, var(--bg), var(--bg2));
+      border-top: 1px solid var(--border); padding: 3rem 1.5rem 1.5rem;
+    }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-newsletter {
+      background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(16,185,129,0.05));
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 2rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .footer-newsletter h3 { font-size: 1.25rem; font-weight: 800; }
+    .footer-newsletter p { font-size: 13px; color: var(--text2); margin-top: 4px; }
+    .footer-newsletter .input-group {
+      display: flex; gap: 8px; flex: 1; min-width: 280px;
+    }
+    .footer-newsletter input {
+      flex: 1; padding: 10px 16px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); font-size: 14px; outline: none;
+    }
+    .footer-newsletter input:focus { border-color: var(--amber); }
+    .footer-newsletter button {
+      padding: 10px 20px; border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: white; font-weight: 700; border: none;
+      cursor: pointer; white-space: nowrap;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem; padding: 3rem 0;
+    }
+    .footer-col h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; }
+    .footer-col a {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text2); text-decoration: none;
+      padding: 4px 0; transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--amber); }
+    .footer-col a .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(245,158,11,0.4); }
+    .footer-contact-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 6px 0; font-size: 13px; color: var(--text2);
+    }
+    .footer-contact-item .icon-box {
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .footer-contact-item .icon-box.amber { background: rgba(245,158,11,0.1); }
+    .footer-contact-item .icon-box.emerald { background: rgba(16,185,129,0.1); }
+    .footer-contact-item .icon-box.purple { background: rgba(139,92,246,0.1); }
+    .footer-contact-item .icon-box svg { width: 16px; height: 16px; }
+    .footer-contact-item a { color: var(--text2); text-decoration: none; transition: color 0.2s; }
+    .footer-contact-item a:hover { color: var(--amber); }
+    .footer-socials { display: flex; gap: 8px; margin-top: 1rem; }
+    .footer-socials a {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border); display: flex;
+      align-items: center; justify-content: center;
+      color: var(--text2); transition: all 0.3s;
+    }
+    .footer-socials a:hover {
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: white; border-color: transparent;
+    }
+    .footer-socials svg { width: 16px; height: 16px; }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 1rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom p { font-size: 12px; color: var(--text3); }
+    .footer-bottom a { font-size: 12px; color: var(--text3); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--amber); }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 768px) {
+      .nav-search, .nav-categories, .nav-phone { display: none; }
+      .hero-stats { gap: 0.75rem; }
+      .hero-stat { padding: 12px; }
+      .hero-stat .value { font-size: 1.2rem; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+      .product-info { padding: 0.75rem; }
+      .product-name { font-size: 12px; }
+      .product-price .current { font-size: 1rem; }
+      .promo-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+      .feature-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">
+        <div class="bg"></div>
+        <div class="inner"><span class="letter">S</span></div>
+      </div>
+      <div class="logo-text">
+        <h1>SAYYED SHARIK ALI</h1>
+        <p>PREMIUM STORE</p>
+      </div>
+    </a>
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" placeholder="Search products..." id="searchInput" />
+    </div>
+    <div class="nav-categories">
+      <button class="nav-cat-btn active" data-cat="All">All</button>
+      <button class="nav-cat-btn" data-cat="Electronics">Electronics</button>
+      <button class="nav-cat-btn" data-cat="Fashion">Fashion</button>
+      <button class="nav-cat-btn" data-cat="Beauty">Beauty</button>
+      <button class="nav-cat-btn" data-cat="Sports">Sports</button>
+    </div>
+    <div class="nav-actions">
+      <a href="tel:+919522123378" class="nav-phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        95221 23378
+      </a>
+      <button class="nav-btn" onclick="toggleTheme()" title="Toggle Theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="nav-btn" title="Cart" onclick="toggleCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14v2H5v-2z"/></svg>
+      #1 Premium E-Commerce Store in Shajapur
+    </div>
+    <h1>
+      Welcome to<br/>
+      <span class="gradient-text">SAYYED SHARIK ALI</span>
+      <span class="sub-text">Premium Store</span>
+    </h1>
+    <p>Shajapur ke sabse bharosemand online store se kharidari karein. Best prices, fast delivery, aur premium quality - sab ek jagah!</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Shop Now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+      <a href="#featured" class="btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Hot Deals
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="value">10K+</div>
+        <div class="label">Products</div>
+      </div>
+      <div class="hero-stat">
+        <div class="value">50K+</div>
+        <div class="label">Happy Customers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="value">4.9</div>
+        <div class="label">Avg. Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll Down</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+</section>
+
+<!-- ====== FEATURES ====== -->
+<section class="section" style="background: linear-gradient(to bottom, var(--bg), var(--bg2))">
+  <div style="text-align:center; margin-bottom:3rem">
+    <div class="section-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Why Choose Us
+    </div>
+    <h2 class="section-title">The <span class="accent">Sayyed Sharik Ali</span> Difference</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="13" x="6" y="4" rx="2"/><path d="m2 7 4-4 4 4"/><path d="M18 7l4-4 4 4" transform="scale(-1,1) translate(-48,0)"/></svg></div>
+      <h3>Free Shipping</h3>
+      <p>On orders above ₹499 all over India</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Secure Payment</h3>
+      <p>100% safe & encrypted checkout</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+      <h3>Easy Returns</h3>
+      <p>7-day hassle-free return policy</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+      <h3>24/7 Support</h3>
+      <p>Call us: +91 95221 23378</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FEATURED ====== -->
+<section class="section" id="featured">
+  <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:2.5rem; flex-wrap:wrap; gap:1rem">
+    <div>
+      <div class="section-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        Trending Now
+      </div>
+      <h2 class="section-title">Top Picks for You</h2>
+    </div>
+  </div>
+  <div class="products-grid" id="featuredGrid"></div>
+</section>
+
+<!-- ====== PROMO ====== -->
+<section class="section">
+  <div class="promo-grid">
+    <div class="promo-card amber-bg">
+      <div class="circle1"></div><div class="circle2"></div>
+      <div class="content">
+        <div style="display:inline-block;padding:4px 12px;background:rgba(255,255,255,0.2);border-radius:50px;font-size:12px;font-weight:600;margin-bottom:12px">Limited Time</div>
+        <h3>Mega Sale!</h3>
+        <p>Up to 70% off on Electronics</p>
+        <div class="promo-timer">
+          <div class="block"><span class="value">02</span><span class="label">Days</span></div>
+          <div class="block"><span class="value">15</span><span class="label">Hours</span></div>
+          <div class="block"><span class="value">38</span><span class="label">Mins</span></div>
+        </div>
+        <button class="promo-btn">Shop Now →</button>
+      </div>
+    </div>
+    <div class="promo-card emerald-bg">
+      <div class="circle1"></div><div class="circle2"></div>
+      <div class="content">
+        <div style="display:inline-block;padding:4px 12px;background:rgba(255,255,255,0.2);border-radius:50px;font-size:12px;font-weight:600;margin-bottom:12px">Just Arrived</div>
+        <h3>New Collection</h3>
+        <p>Fashion & Beauty essentials</p>
+        <div class="promo-emojis"><span>📸</span><span>🎧</span><span>⌨️</span><span>🔊</span></div>
+        <button class="promo-btn green">Explore →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ALL PRODUCTS ====== -->
+<section class="section" id="products" style="background: linear-gradient(to bottom, rgba(245,158,11,0.02), var(--bg))">
+  <div style="text-align:center; margin-bottom:2.5rem">
+    <div class="section-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+      Our Collection
+    </div>
+    <h2 class="section-title">All Products</h2>
+    <p style="color:var(--text2);margin-top:0.5rem">Explore our wide range of premium products</p>
+  </div>
+  <div class="products-filter" id="filterBtns">
+    <button class="filter-btn active" data-cat="All">All</button>
+    <button class="filter-btn" data-cat="Electronics">Electronics</button>
+    <button class="filter-btn" data-cat="Fashion">Fashion</button>
+    <button class="filter-btn" data-cat="Beauty">Beauty</button>
+    <button class="filter-btn" data-cat="Sports">Sports</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section class="section" style="background: linear-gradient(to bottom, var(--bg), var(--bg2))">
+  <div style="text-align:center; margin-bottom:2.5rem">
+    <div class="section-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Customer Reviews
+    </div>
+    <h2 class="section-title">What Our <span class="accent">Customers</span> Say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <p class="testimonial-text">"Amazing quality products! Delivery was super fast and the packaging was excellent. Best store in Shajapur!"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">R</div>
+        <div><div class="testimonial-name">Rahul Sharma</div><div class="testimonial-loc">✓ Verified - Shajapur, MP</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <p class="testimonial-text">"Customer support on 9522123378 was incredibly helpful and responsive. Best e-commerce experience ever!"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">P</div>
+        <div><div class="testimonial-name">Priya Patel</div><div class="testimonial-loc">✓ Verified - Bhopal, MP</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <p class="testimonial-text">"Got my headphones at an unbeatable price during the sale. Original product with warranty. Highly recommended!"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">A</div>
+        <div><div class="testimonial-name">Amit Kumar</div><div class="testimonial-loc">✓ Verified - Indore, MP</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section class="cta-section">
+  <div class="cta-card">
+    <div style="font-size:2.5rem;margin-bottom:1rem">👑</div>
+    <h2>Need Help? Contact Us!</h2>
+    <p>Hum hamesha aapki seva mein hain. Call karein ya visit karein Shajapur, Madhya Pradesh</p>
+    <div class="cta-btns">
+      <a href="tel:+919522123378" class="btn-primary">📞 +91 95221 23378</a>
+      <a href="https://maps.google.com/?q=Shajapur+Madhya+Pradesh" target="_blank" class="btn-outline">📍 Shajapur, MP</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-newsletter">
+      <div style="flex:1;min-width:200px">
+        <h3>Subscribe to Our Newsletter</h3>
+        <p>Exclusive deals, new arrivals & special offers - straight to your inbox!</p>
+      </div>
+      <div class="input-group">
+        <input type="email" placeholder="Enter your email" />
+        <button>Subscribe</button>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem">
+          <div class="logo-icon" style="width:40px;height:40px">
+            <div class="bg"></div>
+            <div class="inner"><span class="letter">S</span></div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#10b981,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent">SAYYED SHARIK ALI</div>
+            <div style="font-size:9px;color:var(--text3);letter-spacing:3px">PREMIUM STORE</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">Shajapur, Madhya Pradesh ka sabse bharosemand online store.</p>
+        <div class="footer-socials">
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#"><span class="dot"></span>Home</a>
+        <a href="#"><span class="dot"></span>Shop</a>
+        <a href="#"><span class="dot"></span>About Us</a>
+        <a href="#"><span class="dot"></span>Contact</a>
+        <a href="#"><span class="dot"></span>Blog</a>
+        <a href="#"><span class="dot"></span>FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="#"><span class="dot"></span>Electronics</a>
+        <a href="#"><span class="dot"></span>Fashion</a>
+        <a href="#"><span class="dot"></span>Beauty</a>
+        <a href="#"><span class="dot"></span>Sports</a>
+        <a href="#"><span class="dot"></span>Home & Kitchen</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <div class="icon-box amber"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <a href="https://maps.google.com/?q=Shajapur+Madhya+Pradesh" target="_blank">Shajapur, Madhya Pradesh, India</a>
+        </div>
+        <div class="footer-contact-item">
+          <div class="icon-box emerald"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <a href="tel:+919522123378" style="font-weight:700">+91 95221 23378</a>
+        </div>
+        <div class="footer-contact-item">
+          <div class="icon-box purple"><svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+          <a href="mailto:hello@sayyedsharikali.com">hello@sayyedsharikali.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <div class="icon-box amber"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <span>Mon-Sat: 9AM-9PM<br/>Sunday: 10AM-6PM</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Sayyed Sharik Ali Store. Made with ❤️ in Shajapur, MP</p>
+      <div style="display:flex;gap:1rem">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ====== CART SIDEBAR ====== -->
+<div id="cartSidebar" style="position:fixed;top:0;right:0;bottom:0;width:100%;max-width:420px;background:var(--bg);border-left:1px solid var(--border);z-index:200;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);display:flex;flex-direction:column">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:1.25rem;border-bottom:1px solid var(--border)">
+    <h2 style="font-size:18px;font-weight:800">Shopping Cart</h2>
+    <button onclick="toggleCart()" style="background:none;border:none;color:var(--text);cursor:pointer;font-size:20px">✕</button>
+  </div>
+  <div id="cartItems" style="flex:1;overflow-y:auto;padding:1rem"></div>
+  <div id="cartFooter" style="border-top:1px solid var(--border);padding:1.25rem;display:none">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--text2)">Subtotal</span><span id="cartTotal">₹0</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span style="color:var(--text2)">Shipping</span><span style="color:#10b981">FREE</span></div>
+    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:16px"><span>Total</span><span id="cartTotalFinal" style="background:linear-gradient(135deg,#f59e0b,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent">₹0</span></div>
+    <button style="width:100%;padding:14px;background:linear-gradient(135deg,#f59e0b,#10b981);color:white;border:none;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer">Proceed to Checkout</button>
+  </div>
+</div>
+<div id="cartOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);z-index:199;display:none" onclick="toggleCart()"></div>
+
+<script>
+// ====== PRODUCTS DATA ======
+const products = [
+  { id:1, name:"Sony WH-1000XM5 Noise Cancelling Headphones", price:26990, originalPrice:34990, image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&q=80", category:"Electronics", rating:4.8, badge:"Best Seller", featured:true, brand:"Sony" },
+  { id:2, name:"Apple Watch Series 9 GPS + Cellular 45mm", price:49900, originalPrice:59900, image:"https://images.unsplash.com/photo-1546868871-af0de0ae72be?w=400&h=400&fit=crop&q=80", category:"Electronics", rating:4.7, badge:"New", featured:true, brand:"Apple" },
+  { id:3, name:"Harley-Davidson FXRG Leather Riding Jacket", price:32999, originalPrice:42999, image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop&q=80", category:"Fashion", rating:4.7, badge:"Trending", featured:true, brand:"Harley-Davidson" },
+  { id:4, name:"Nike Air Zoom Pegasus 40 Running Shoes", price:10995, originalPrice:13995, image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop&q=80", category:"Fashion", rating:4.5, featured:true, brand:"Nike" },
+  { id:5, name:"Canon EOS R6 Mark II Mirrorless Camera", price:209990, originalPrice:249990, image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&h=400&fit=crop&q=80", category:"Electronics", rating:4.9, badge:"Pro", featured:true, brand:"Canon" },
+  { id:6, name:"The Ordinary Vitamin C 23% + HA Spheres", price:890, originalPrice:1250, image:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop&q=80", category:"Beauty", rating:4.4, badge:"Top Rated", brand:"The Ordinary" },
+  { id:7, name:"JBL Charge 5 Portable Bluetooth Speaker", price:13999, originalPrice:17999, image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop&q=80", category:"Electronics", rating:4.5, brand:"JBL" },
+  { id:8, name:"Manduka PRO Yoga Mat - 71 Inch", price:8990, originalPrice:12990, image:"https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&h=400&fit=crop&q=80", category:"Sports", rating:4.8, badge:"Premium", brand:"Manduka" },
+  { id:9, name:"Hydro Flask Wide Mouth Bottle 32oz", price:2999, originalPrice:3999, image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400&h=400&fit=crop&q=80", category:"Sports", rating:4.6, brand:"Hydro Flask" },
+  { id:10, name:"Jo Malone London Scented Candle Set", price:8900, originalPrice:12500, image:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&h=400&fit=crop&q=80", category:"Beauty", rating:4.7, brand:"Jo Malone" },
+  { id:11, name:"Corsair K100 RGB Mechanical Keyboard", price:17999, originalPrice:21999, image:"https://images.unsplash.com/photo-1595225476474-87563907a212?w=400&h=400&fit=crop&q=80", category:"Electronics", rating:4.8, badge:"Popular", brand:"Corsair" },
+  { id:12, name:"Ray-Ban Classic Aviator Sunglasses RB3025", price:10990, originalPrice:14990, image:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop&q=80", category:"Fashion", rating:4.6, brand:"Ray-Ban" },
+];
+
+let cart = [];
+let currentCategory = "All";
+
+// ====== RENDER PRODUCTS ======
+function renderProducts(container, items) {
+  container.innerHTML = items.map(p => {
+    const discount = p.originalPrice ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
+    return `<div class="product-card" data-category="${p.category}">
+      <div class="product-img">
+        <img src="${p.image}" alt="${p.name}" style="width:80%;height:80%;object-fit:contain;transition:transform 0.4s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" />
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+        ${discount > 0 ? `<div class="product-discount">-${discount}%</div>` : ''}
+        ${p.brand ? `<div style="position:absolute;top:10px;right:10px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);color:white;font-size:10px;font-weight:600">${p.brand}</div>` : ''}
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-rating">
+          ${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}
+          <span>(${p.rating})</span>
+        </div>
+        <div class="product-price">
+          <span class="current">₹${p.price.toLocaleString()}</span>
+          ${p.originalPrice ? `<span class="original">₹${p.originalPrice.toLocaleString()}</span>` : ''}
+        </div>
+        <button class="add-cart-btn" onclick="addToCart(${p.id})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ====== CART FUNCTIONS ======
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty++;
+  else cart.push({...product, qty: 1});
+  updateCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCart();
+}
+
+function updateCart() {
+  const badge = document.getElementById('cartBadge');
+  const count = cart.reduce((a, c) => a + c.qty, 0);
+  badge.style.display = count > 0 ? 'flex' : 'none';
+  badge.textContent = count;
+
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<div style="text-align:center;padding:3rem"><div style="font-size:4rem;margin-bottom:1rem">🛍️</div><h3 style="font-weight:700">Cart is Empty</h3><p style="color:var(--text3);font-size:14px;margin-top:4px">Add some products!</p></div>';
+    footerEl.style.display = 'none';
+  } else {
+    const total = cart.reduce((a, c) => a + c.price * c.qty, 0);
+    itemsEl.innerHTML = cart.map(c => `
+      <div style="display:flex;gap:12px;padding:12px;background:var(--bg2);border-radius:12px;margin-bottom:8px;align-items:center">
+        <div style="width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(16,185,129,0.1));display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;padding:4px"><img src="${c.image}" alt="${c.name}" style="width:100%;height:100%;object-fit:contain" /></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.name}</div>
+          <div style="font-size:12px;color:var(--text3)">₹${c.price.toLocaleString()} × ${c.qty}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800;font-size:14px;background:linear-gradient(135deg,#f59e0b,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent">₹${(c.price*c.qty).toLocaleString()}</div>
+          <button onclick="removeFromCart(${c.id})" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:12px;margin-top:4px">Remove</button>
+        </div>
+      </div>
+    `).join('');
+    document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString();
+    document.getElementById('cartTotalFinal').textContent = '₹' + total.toLocaleString();
+    footerEl.style.display = 'block';
+  }
+}
+
+function toggleCart() {
+  const sidebar = document.getElementById('cartSidebar');
+  const overlay = document.getElementById('cartOverlay');
+  const isOpen = sidebar.style.transform === 'translateX(0px)';
+  sidebar.style.transform = isOpen ? 'translateX(100%)' : 'translateX(0px)';
+  overlay.style.display = isOpen ? 'none' : 'block';
+}
+
+// ====== FILTER ======
+function filterProducts(cat) {
+  currentCategory = cat;
+  const filtered = cat === 'All' ? products : products.filter(p => p.category === cat);
+  renderProducts(document.getElementById('productsGrid'), filtered);
+
+  document.querySelectorAll('.filter-btn, .nav-cat-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === cat);
+  });
+}
+
+document.querySelectorAll('.filter-btn, .nav-cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => filterProducts(btn.dataset.cat));
+});
+
+// ====== SEARCH ======
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  const filtered = products.filter(p => {
+    const matchCat = currentCategory === 'All' || p.category === currentCategory;
+    const matchSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+  renderProducts(document.getElementById('productsGrid'), filtered);
+});
+
+// ====== THEME ======
+function toggleTheme() {
+  document.body.classList.toggle('light-mode');
+  const icon = document.getElementById('themeIcon');
+  const isLight = document.body.classList.contains('light-mode');
+  icon.innerHTML = isLight ?
+    '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>' :
+    '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+
+// ====== SCROLL ======
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ====== INIT ======
+renderProducts(document.getElementById('featuredGrid'), products.filter(p => p.featured).slice(0, 4));
+renderProducts(document.getElementById('productsGrid'), products);
+updateCart();
+</script>
+
+</body>
+</html>
